@@ -1,0 +1,45 @@
+# Vivado project & generated directories
+vivado_proj/
+*.runs/
+*.cache/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+*.srcs/
+*.hbs/
+.Xil/
+
+# Vivado project, log, journal & binary artifacts
+*.xpr
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.vcd
+*.bit
+*.bin
+*.ltx
+*.dcp
+*.mif
+webtalk*
+usage_statistics_webtalk.*
+
+# Local reference solutions (kept out of shared repo)
+reference_m1/
+reference*/
+
+# Simulation visual frame dumps
+*.ppm
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/settings.json
