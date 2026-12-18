@@ -28,10 +28,10 @@ architecture rtl of title_screen is
         return res;
     end function;
 
-    constant TITLE_CHARS : ascii7_arr_t(0 to 17) :=
-        str_to_ascii7("When yah Simulator  (When will it happen Simulator)");
+    constant TITLE_CHARS : ascii7_arr_t(0 to 16) :=
+        str_to_ascii7("Whenyah Simulator");
 
-    constant PROMPT_CHARS : ascii7_arr_t(0 to 22) :=
+    constant PROMPT_CHARS : ascii7_arr_t(0 to 14) :=
         str_to_ascii7("Press to Ponder");
 
     signal t_frame  : unsigned(15 downto 0) := (others => '0');
@@ -88,11 +88,11 @@ begin
         is_title_c  <= '0';
         is_prompt_c <= '0';
         bg_rgb_c    <= x"000000";
-
-        if pix_x >= 64 and pix_x < 1216 and
+    
+        if pix_x >= 96 and pix_x < 1184 and
            pix_y >= 200 and pix_y < 264 then
 
-            dx_t := pix_x - to_unsigned(64, 11);
+            dx_t := pix_x - to_unsigned(96, 11);
             dy_t := pix_y - to_unsigned(200, 10);
 
             char_code_c <= TITLE_CHARS(to_integer(dx_t(10 downto 6)));
@@ -100,10 +100,10 @@ begin
             row_idx_c   <= std_logic_vector(dy_t(5 downto 3));
             is_title_c  <= '1';
 
-        elsif pix_x >= 272 and pix_x < 1008 and
+        elsif pix_x >= 400 and pix_x < 880 and
               pix_y >= 420 and pix_y < 452 then
 
-            dx_p := pix_x - to_unsigned(272, 11);
+            dx_p := pix_x - to_unsigned(400, 11);
             dy_p := pix_y - to_unsigned(420, 10);
 
             char_code_c <= PROMPT_CHARS(to_integer(dx_p(9 downto 5)));

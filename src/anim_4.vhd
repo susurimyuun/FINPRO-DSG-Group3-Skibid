@@ -4,7 +4,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 -- Auto-generated 12 FPS Hand-Drawn Animation (160x90 @ 4-bit indexed -> 1280x720)
 -- White base background (Color 0 = x"FFFFFF"), strict 2-cycle latency
-entity anim_1 is
+entity anim_4 is
     port (
         clk_pix    : in  std_logic;                      -- 74.219 MHz pixel clock
         rst        : in  std_logic;                      -- Synchronous reset
@@ -14,9 +14,9 @@ entity anim_1 is
         sw_mod     : in  std_logic_vector(3 downto 0);   -- [0]=Pause,[1]=30FPS,[2]=InvertPal,[3]=Mirror
         rgb_out    : out std_logic_vector(23 downto 0)   -- Strict 2-cycle latency output
     );
-end entity anim_1;
+end entity anim_4;
 
-architecture rtl of anim_1 is
+architecture rtl of anim_4 is
     type pal16_t is array (0 to 15) of std_logic_vector(23 downto 0);
     constant PALETTE_A : pal16_t := (x"FFFFFF", x"111827", x"FF3B30", x"FF9500", x"FFCC00", x"34C759", x"00C7BE", x"32ADE6", x"007AFF", x"5856D6", x"AF52DE", x"FF2D55", x"8E8E93", x"48484A", x"A2845E", x"090D16");
     constant PALETTE_B : pal16_t := (x"000000", x"EEE7D8", x"00C4CF", x"006AFF", x"0033FF", x"CB38A6", x"FF3841", x"CD5219", x"FF8500", x"A7A929", x"50AD21", x"00D2AA", x"71716C", x"B7B7B5", x"5D7BA1", x"F6F2E9");
@@ -3636,7 +3636,7 @@ architecture rtl of anim_1 is
     x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"0",x"1",x"1",x"1",x"1",x"1",x"1",x"0",x"1",x"1",x"0",x"0",x"0",x"1",x"0",x"0",x"0",x"1",x"0",x"0",x"0"
     );
     attribute ram_style : string;
-    attribute ram_style of FRAME_ROM : constant is "block";
+    attribute ram_style of FRAME_ROM : constant is "distributed";
 
     signal tick_div   : unsigned(2 downto 0) := (others => '0');
     signal anim_frame : unsigned(2 downto 0) := (others => '0');

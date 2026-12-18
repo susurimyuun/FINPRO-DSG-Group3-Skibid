@@ -66,7 +66,7 @@ architecture rtl of gpu_core is
             rst        : in  std_logic;
             pix_x      : in  unsigned(10 downto 0);
             pix_y      : in  unsigned(9 downto 0);
-            vde        : in  std_logic;
+            -- vde        : in  std_logic;
             frame_tick : in  std_logic;
             sw_mod     : in  std_logic_vector(3 downto 0);
             rgb_out    : out std_logic_vector(23 downto 0)
@@ -79,7 +79,7 @@ architecture rtl of gpu_core is
             rst        : in  std_logic;
             pix_x      : in  unsigned(10 downto 0);
             pix_y      : in  unsigned(9 downto 0);
-            vde        : in  std_logic;
+            -- vde        : in  std_logic;
             frame_tick : in  std_logic;
             sw_mod     : in  std_logic_vector(3 downto 0);
             rgb_out    : out std_logic_vector(23 downto 0)
@@ -92,7 +92,7 @@ architecture rtl of gpu_core is
             rst        : in  std_logic;
             pix_x      : in  unsigned(10 downto 0);
             pix_y      : in  unsigned(9 downto 0);
-            vde        : in  std_logic;
+            -- vde        : in  std_logic;
             frame_tick : in  std_logic;
             sw_mod     : in  std_logic_vector(3 downto 0);
             rgb_out    : out std_logic_vector(23 downto 0)
@@ -105,7 +105,7 @@ architecture rtl of gpu_core is
             rst        : in  std_logic;
             pix_x      : in  unsigned(10 downto 0);
             pix_y      : in  unsigned(9 downto 0);
-            vde        : in  std_logic;
+            -- vde        : in  std_logic;
             frame_tick : in  std_logic;
             sw_mod     : in  std_logic_vector(3 downto 0);
             rgb_out    : out std_logic_vector(23 downto 0)
@@ -118,12 +118,36 @@ architecture rtl of gpu_core is
             rst        : in  std_logic;
             pix_x      : in  unsigned(10 downto 0);
             pix_y      : in  unsigned(9 downto 0);
-            vde        : in  std_logic;
+            -- vde        : in  std_logic;
             frame_tick : in  std_logic;
             sw_mod     : in  std_logic_vector(3 downto 0);
             rgb_out    : out std_logic_vector(23 downto 0)
         );
     end component anim_4;
+
+    component anim_5 is
+        port (
+            clk_pix    : in  std_logic;
+            rst        : in  std_logic;
+            pix_x      : in  unsigned(10 downto 0);
+            pix_y      : in  unsigned(9 downto 0);
+            frame_tick : in  std_logic;
+            sw_mod     : in  std_logic_vector(3 downto 0);
+            rgb_out    : out std_logic_vector(23 downto 0)
+        );
+    end component anim_5;
+
+    component anim_6 is
+        port (
+            clk_pix    : in  std_logic;
+            rst        : in  std_logic;
+            pix_x      : in  unsigned(10 downto 0);
+            pix_y      : in  unsigned(9 downto 0);
+            frame_tick : in  std_logic;
+            sw_mod     : in  std_logic_vector(3 downto 0);
+            rgb_out    : out std_logic_vector(23 downto 0)
+        );
+    end component anim_6;
 
     -- Video timing signals (Stage 0)
     signal pix_x          : unsigned(10 downto 0);
@@ -148,6 +172,8 @@ architecture rtl of gpu_core is
     signal rgb_anim2      : std_logic_vector(23 downto 0);
     signal rgb_anim3      : std_logic_vector(23 downto 0);
     signal rgb_anim4      : std_logic_vector(23 downto 0);
+    signal rgb_anim5      : std_logic_vector(23 downto 0);
+    signal rgb_anim6      : std_logic_vector(23 downto 0);
 
     -- Stage 3 registered mux & 3-stage sync alignment
     signal hsync_sr       : std_logic_vector(2 downto 0) := (others => '0');
@@ -200,7 +226,7 @@ begin
             rst        => rst,
             pix_x      => pix_x,
             pix_y      => pix_y,
-            vde        => vde_raw,
+            -- vde        => vde_raw,
             frame_tick => frame_tick_raw,
             sw_mod     => sw_sync,
             rgb_out    => rgb_title
@@ -212,7 +238,7 @@ begin
             rst        => rst,
             pix_x      => pix_x,
             pix_y      => pix_y,
-            vde        => vde_raw,
+            -- vde        => vde_raw,
             frame_tick => frame_tick_raw,
             sw_mod     => sw_sync,
             rgb_out    => rgb_anim1
@@ -224,7 +250,7 @@ begin
             rst        => rst,
             pix_x      => pix_x,
             pix_y      => pix_y,
-            vde        => vde_raw,
+            -- vde        => vde_raw,
             frame_tick => frame_tick_raw,
             sw_mod     => sw_sync,
             rgb_out    => rgb_anim2
@@ -236,7 +262,7 @@ begin
             rst        => rst,
             pix_x      => pix_x,
             pix_y      => pix_y,
-            vde        => vde_raw,
+            -- vde        => vde_raw,
             frame_tick => frame_tick_raw,
             sw_mod     => sw_sync,
             rgb_out    => rgb_anim3
@@ -248,10 +274,32 @@ begin
             rst        => rst,
             pix_x      => pix_x,
             pix_y      => pix_y,
-            vde        => vde_raw,
+            -- vde        => vde_raw,
             frame_tick => frame_tick_raw,
             sw_mod     => sw_sync,
             rgb_out    => rgb_anim4
+        );
+
+    u_anim5 : anim_5
+        port map (
+            clk_pix    => clk_pix,
+            rst        => rst,
+            pix_x      => pix_x,
+            pix_y      => pix_y,
+            frame_tick => frame_tick_raw,
+            sw_mod     => sw_sync,
+            rgb_out    => rgb_anim5
+        );
+
+    u_anim6 : anim_6
+        port map (
+            clk_pix    => clk_pix,
+            rst        => rst,
+            pix_x      => pix_x,
+            pix_y      => pix_y,
+            frame_tick => frame_tick_raw,
+            sw_mod     => sw_sync,
+            rgb_out    => rgb_anim6
         );
 
     -- Cycle 3: Registered scene multiplexer + 3-cycle sync delay alignment
@@ -277,6 +325,8 @@ begin
                         when "010"  => rgb_final <= rgb_anim2;
                         when "011"  => rgb_final <= rgb_anim3;
                         when "100"  => rgb_final <= rgb_anim4;
+                        when "101"  => rgb_final <= rgb_anim5;
+                        when "110"  => rgb_final <= rgb_anim6;
                         when others => rgb_final <= (others => '0');
                     end case;
                 end if;
